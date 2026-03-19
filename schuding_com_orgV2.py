@@ -256,21 +256,23 @@ class DiskSchedulingLabApp:
 
     def get_expected_next(self):
         current_pos = self.prev_head
+        # แปลงชื่อตัวพิมพ์เล็ก-ใหญ่ให้เป็นพิมพ์เล็กทั้งหมดก่อนเช็ค เพื่อป้องกันบั๊ก
+        algo_check = self.algo.lower()
         
-        if self.algo == "FIFO":
+        if algo_check == "fifo":
             return self.requests[0] # The list is maintained as unvisited requests in order
         
-        elif self.algo == "SSTF":
+        elif algo_check == "sstf":
             return min(self.requests, key=lambda x: abs(x - current_pos))
         
-        elif self.algo == "LOOK (Up)":
+        elif algo_check == "scan (up)":
             bigger = [r for r in self.requests if r >= current_pos]
             if bigger:
                 return min(bigger)
             else:
                 return max(self.requests) # Reverse direction
 
-        elif self.algo == "C-LOOK (Up)":
+        elif algo_check == "c-scan (up)":
             bigger = [r for r in self.requests if r >= current_pos]
             if bigger:
                 return min(bigger)
